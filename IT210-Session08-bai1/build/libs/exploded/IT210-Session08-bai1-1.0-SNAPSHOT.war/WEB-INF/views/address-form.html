@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cập nhật địa chỉ</title>
+    <style>
+        .error { color: red; }
+    </style>
+</head>
+<body>
+<h2>Cập nhật địa chỉ giao hàng</h2>
+<form th:action="@{/address}" th:object="${addressRequest}" method="post">
+    <div>
+        <label>Tên người nhận:</label>
+        <input type="text" th:field="*{receiverName}">
+        <div class="error" th:errors="*{receiverName}"></div>
+    </div>
+    <div>
+        <label>Địa chỉ:</label>
+        <input type="text" th:field="*{address}">
+        <div class="error" th:errors="*{address}"></div>
+    </div>
+    <button type="submit">Cập nhật</button>
+</form>
+<p th:text="${success}" style="color:green;"></p>
+</body>
+</html>
